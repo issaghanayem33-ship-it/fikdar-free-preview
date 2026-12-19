@@ -1,0 +1,10 @@
+# Do not commit user data or secrets
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+__pycache__/
+*.pem
+*.key
+.DS_Store

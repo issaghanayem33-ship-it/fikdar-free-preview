@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: fikdar-free-preview
+    runtime: static
+    buildCommand: echo "Static Fikdar preview - no build or secrets"
+    staticPublishPath: ./public-demo
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=()
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
